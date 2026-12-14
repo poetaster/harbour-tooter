@@ -249,23 +249,23 @@
 <context>
     <name>HashtagList</name>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="10"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="12"/>
         <source>Hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="25"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="27"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="74"/>
-        <location filename="../qml/pages/components/HashtagList.qml" line="77"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="73"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="76"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/components/HashtagList.qml" line="62"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="64"/>
         <source>%n post(s) in the past week</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -273,22 +273,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="95"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="94"/>
         <source>Could not load hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="95"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="94"/>
         <source>No followed hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="97"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="96"/>
         <source>Following hashtags needs Mastodon 4.0 or newer on your server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="98"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="97"/>
         <source>Hashtags you follow on Mastodon are listed here</source>
         <translation type="unfinished"></translation>
     </message>
@@ -477,12 +477,12 @@
         <translation>Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="173"/>
+        <location filename="../qml/pages/components/MyList.qml" line="172"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="174"/>
+        <location filename="../qml/pages/components/MyList.qml" line="173"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
     </message>

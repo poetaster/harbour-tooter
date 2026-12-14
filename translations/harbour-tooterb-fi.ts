@@ -247,6 +247,55 @@
     </message>
 </context>
 <context>
+    <name>HashtagList</name>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="10"/>
+        <source>Hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="25"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/components/HashtagList.qml" line="58"/>
+        <source>%n post(s) in the past week</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="70"/>
+        <source>Could not load hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="70"/>
+        <source>No followed hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="72"/>
+        <source>Following hashtags needs Mastodon 4.0 or newer on your server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="73"/>
+        <source>Hashtags you follow on Mastodon are listed here</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HashtagPage</name>
+    <message>
+        <location filename="../qml/pages/HashtagPage.qml" line="19"/>
+        <source>Hashtag</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ImageUploader</name>
     <message>
         <location filename="../src/imageuploader.cpp" line="85"/>
@@ -318,27 +367,27 @@
         <translation>Kirjanmerkit</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="219"/>
+        <location filename="../qml/pages/MainPage.qml" line="226"/>
         <source>Search</source>
         <translation>Haku</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="229"/>
+        <location filename="../qml/pages/MainPage.qml" line="236"/>
         <source>@user or #term</source>
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="356"/>
+        <location filename="../qml/pages/MainPage.qml" line="363"/>
         <source>Trending</source>
         <translation>Suosittu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="400"/>
+        <location filename="../qml/pages/MainPage.qml" line="409"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="498"/>
+        <location filename="../qml/pages/MainPage.qml" line="507"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>icon-m-hashtag</title>
+  <!-- Hashtags: a # sign. Made for harbour-tooterb, GPL-3.0 like the rest of the app. -->
+  <rect width="64" height="64" fill="#fff" fill-opacity="0"/>
+  <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+    <path d="M28,12 L23,52"/>
+    <path d="M42,12 L37,52"/>
+    <path d="M15,25 L51,25"/>
+    <path d="M13,39 L49,39"/>
+  </g>
+</svg>

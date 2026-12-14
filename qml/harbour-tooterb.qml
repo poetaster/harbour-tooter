@@ -174,7 +174,7 @@ ApplicationWindow {
             //loader.sourceComponent = loading
             //searchField.text = '@' + username
             //tlSearch.search = searchField.text
-            // slideshow.positionViewAtIndex(5, ListView.SnapToItem)
+            // slideshow.positionViewAtIndex(6, ListView.SnapToItem)
         } else if (parsed.type !== "unknown") {
             pageStack.pop(pageStack.find(function(page) {
                 var check = page.isFirstPage === true

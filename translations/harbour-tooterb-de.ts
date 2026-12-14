@@ -199,6 +199,47 @@
     </message>
 </context>
 <context>
+    <name>HashtagList</name>
+    <message>
+        <source>Hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">Neu laden</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s) in the past week</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not load hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No followed hashtags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Following hashtags needs Mastodon 4.0 or newer on your server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hashtags you follow on Mastodon are listed here</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>HashtagPage</name>
+    <message>
+        <source>Hashtag</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ImageUploader</name>
     <message>
         <source>The file %1 does not exists</source>

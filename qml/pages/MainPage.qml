@@ -61,7 +61,7 @@ Page {
                 //loader.sourceComponent = loading
                 //searchField.text = '@' + username
                 //tlSearch.search = searchField.text
-                // slideshow.positionViewAtIndex(5, ListView.SnapToItem)
+                // slideshow.positionViewAtIndex(6, ListView.SnapToItem)
             } else if (parsed.type !== "unknown") {
                 pageStack.pop(pageStack.find(function(page) {
                     var check = page.isFirstPage === true
@@ -114,7 +114,7 @@ Page {
             }
             onScrollToTop: {
                 // Scroll the corresponding list to top
-                var lists = [tlHome, tlNotifications, tlLocal, tlPublic, tlBookmarks, null, tlTrending]
+                var lists = [tlHome, tlNotifications, tlLocal, tlPublic, tlBookmarks, tlHashtags, null, tlTrending]
                 if (lists[vIndex]) {
                     lists[vIndex].positionViewAtBeginning()
                 }
@@ -183,6 +183,13 @@ Page {
             title: qsTr("Bookmarks")
             type: "bookmarks"
             mdl: Logic.modelTLbookmarks
+            width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
+            height: slideshow.itemHeight
+            onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
+        }
+
+        HashtagList {
+            id: tlHashtags
             width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
             height: slideshow.itemHeight
             onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
@@ -372,6 +379,8 @@ Page {
         model: visualModel
         onCurrentIndexChanged: {
             navigation.slideshowIndexChanged(currentIndex)
+            // Hashtags: pick up hashtags followed elsewhere
+            if (currentIndex === 5) tlHashtags.reloadIfStale()
         }
         anchors {
             fill: parent
@@ -413,13 +422,13 @@ Page {
         }
         if (test.length === 5 && (test[3] === "tags" || test[3] === "tag") ) {
             tlSearch.search = "#"+decodeURIComponent(test[4])
-            slideshow.positionViewAtIndex(5, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
             navigation.navigateTo('search')
             if (debug) console.log("search tag")
 
         } else if (test.length === 4 && test[3][0] === "@" ) {
             tlSearch.search = decodeURIComponent("@"+test[3].substring(1)+"@"+test[2])
-            slideshow.positionViewAtIndex(5, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
             navigation.navigateTo('search')
 
         } else {
@@ -438,14 +447,14 @@ Page {
         case "tag":
             // Navigate to tag timeline
             tlSearch.search = "#" + parsed.tag
-            slideshow.positionViewAtIndex(5, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
             navigation.navigateTo('search')
             break
 
         case "profile":
             // Search for profile with full acct
             tlSearch.search = "@" + parsed.acct
-            slideshow.positionViewAtIndex(5, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
             navigation.navigateTo('search')
             break
 

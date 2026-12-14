@@ -61,6 +61,9 @@ DISTFILES += qml/harbour-tooterb.qml \
     qml/pages/components/MediaItem.qml \
     qml/cover/CoverPage.qml \
     qml/pages/MainPage.qml \
+    qml/pages/HashtagPage.qml \
+    qml/pages/components/HashtagList.qml \
+    qml/images/icon-m-hashtag.svg \
     qml/pages/LoginPage.qml \
     qml/pages/Browser.qml \
     qml/images/icon-s-following \

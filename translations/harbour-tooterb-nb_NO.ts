@@ -199,6 +199,47 @@
     </message>
 </context>
 <context>
+    <name>HashtagList</name>
+    <message>
+        <source>Hashtags</source>
+        <translation>Emneknagger</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Could not load hashtags</source>
+        <translation>Kunne ikke laste emneknagger</translation>
+    </message>
+    <message>
+        <source>No followed hashtags</source>
+        <translation>Ingen fulgte emneknagger</translation>
+    </message>
+    <message>
+        <source>Following hashtags needs Mastodon 4.0 or newer on your server</source>
+        <translation>Å følge emneknagger krever Mastodon 4.0 eller nyere på serveren din</translation>
+    </message>
+    <message>
+        <source>Hashtags you follow on Mastodon are listed here</source>
+        <translation>Emneknagger du følger på Mastodon vises her</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n post(s) in the past week</source>
+        <translation>
+            <numerusform>%n toot siste uke</numerusform>
+            <numerusform>%n toots siste uke</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>HashtagPage</name>
+    <message>
+        <source>Hashtag</source>
+        <translation>Emneknagg</translation>
+    </message>
+</context>
+<context>
     <name>ImageUploader</name>
     <message>
         <source>The file %1 does not exists</source>

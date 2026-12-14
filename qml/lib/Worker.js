@@ -139,6 +139,29 @@ WorkerScript.onMessage = function(msg) {
             WorkerScript.sendMessage({action: msg.action, success: true, data: parseAccounts({}, '', data)})
             return
         }
+        // Followed hashtags (Mastodon 4.0+): replace the list with the tags
+        // the user follows, sorted by name, with their use in the past week
+        if (msg.action === "followed_tags") {
+            var tags = Array.isArray(data) ? data.slice() : []
+            tags.sort(function(a, b) {
+                return a.name.toLowerCase().localeCompare(b.name.toLowerCase())
+            })
+            if (msg.model) {
+                msg.model.clear()
+                for (var t = 0; t < tags.length; t++) {
+                    var uses = 0
+                    var history = tags[t].history || []
+                    for (var h = 0; h < history.length; h++)
+                        uses += parseInt(history[h].uses, 10) || 0
+                    msg.model.append({ id: tags[t].name, tag_name: tags[t].name,
+                                       tag_url: tags[t].url || "", tag_uses: uses })
+                }
+                msg.model.sync()
+            }
+            WorkerScript.sendMessage({ 'action': msg.action, 'success': true, 'itemsCount': tags.length })
+            return
+        }
+
         // Handle requests for lists
         if (msg.action === "v1/lists" && msg.mode === "list" ) {
 
@@ -274,6 +297,9 @@ WorkerScript.onMessage = function(msg) {
         // Pixelfed returns an HTML page when creditionals are incorrect
         if (msg.action === 'accounts/verify_credentials' && (status >= 400 && status <= 499 || typeof status == 'undefined'))
             WorkerScript.sendMessage({action: msg.action, success: false})
+        // Followed hashtags: a server older than Mastodon 4.0 answers 404
+        if (msg.action === "followed_tags")
+            WorkerScript.sendMessage({ 'action': msg.action, 'success': false, 'status': status })
     })
 }
 

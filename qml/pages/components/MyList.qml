@@ -355,6 +355,7 @@ SilicaListView {
         initialLoadTimer.start()
         if (debug) console.log("MyList completed: " + title)
         // for setting focus on external ID from dbus
+        // TO-DO I believe this is deprecated!
         if (externalId.length > 1 && title === "Notifications") {
             for(var i = 0; i < Logic.modelTLnotifications.count; i++) {
                 if  ( Logic.modelTLnotifications.get(i).id === externalId)  {

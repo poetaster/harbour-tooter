@@ -258,8 +258,14 @@
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/components/HashtagList.qml" line="74"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="77"/>
+        <source>Unfollow #%1</source>
+        <translation>Lopeta seuraaminen #%1</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/pages/components/HashtagList.qml" line="58"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="62"/>
         <source>%n post(s) in the past week</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -267,22 +273,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="70"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="95"/>
         <source>Could not load hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="70"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="95"/>
         <source>No followed hashtags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="72"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="97"/>
         <source>Following hashtags needs Mastodon 4.0 or newer on your server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/HashtagList.qml" line="73"/>
+        <location filename="../qml/pages/components/HashtagList.qml" line="98"/>
         <source>Hashtags you follow on Mastodon are listed here</source>
         <translation type="unfinished"></translation>
     </message>
@@ -377,17 +383,17 @@
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="363"/>
+        <location filename="../qml/pages/MainPage.qml" line="368"/>
         <source>Trending</source>
         <translation>Suosittu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="409"/>
+        <location filename="../qml/pages/MainPage.qml" line="414"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="507"/>
+        <location filename="../qml/pages/MainPage.qml" line="512"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>
@@ -440,35 +446,45 @@
 <context>
     <name>MyList</name>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="90"/>
+        <location filename="../qml/pages/components/MyList.qml" line="106"/>
         <source>Nothing found</source>
         <translation>Ei tuloksia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="96"/>
+        <location filename="../qml/pages/components/MyList.qml" line="112"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="103"/>
+        <location filename="../qml/pages/components/MyList.qml" line="119"/>
         <source>My Profile</source>
         <translation>Oma profiili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="128"/>
-        <location filename="../qml/pages/components/MyList.qml" line="132"/>
+        <location filename="../qml/pages/components/MyList.qml" line="144"/>
+        <location filename="../qml/pages/components/MyList.qml" line="148"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="139"/>
+        <location filename="../qml/pages/components/MyList.qml" line="155"/>
         <source>Open in Browser</source>
         <translation>Avaa selaimessa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="147"/>
+        <location filename="../qml/pages/components/MyList.qml" line="163"/>
         <source>Reload</source>
         <translation>Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="173"/>
+        <source>Unfollow #%1</source>
+        <translation>Lopeta seuraaminen #%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/MyList.qml" line="174"/>
+        <source>Follow #%1</source>
+        <translation>Seuraa #%1</translation>
     </message>
 </context>
 <context>

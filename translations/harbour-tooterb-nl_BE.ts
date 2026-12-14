@@ -231,6 +231,10 @@
         <source>Hashtags you follow on Mastodon are listed here</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Unfollow #%1</source>
+        <translation>Stop met volgen #%1</translation>
+    </message>
 </context>
 <context>
     <name>HashtagPage</name>
@@ -381,6 +385,14 @@
     <message>
         <source>My Profile</source>
         <translation>Mij profiel</translation>
+    </message>
+    <message>
+        <source>Unfollow #%1</source>
+        <translation>Stop met volgen #%1</translation>
+    </message>
+    <message>
+        <source>Follow #%1</source>
+        <translation>Volg #%1</translation>
     </message>
 </context>
 <context>

@@ -231,6 +231,10 @@
             <numerusform>%n toots siste uke</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Unfollow #%1</source>
+        <translation>Slutt å følge #%1</translation>
+    </message>
 </context>
 <context>
     <name>HashtagPage</name>
@@ -381,6 +385,14 @@
     <message>
         <source>My Profile</source>
         <translation>Min profil</translation>
+    </message>
+    <message>
+        <source>Unfollow #%1</source>
+        <translation>Slutt å følge #%1</translation>
+    </message>
+    <message>
+        <source>Follow #%1</source>
+        <translation>Følg #%1</translation>
     </message>
 </context>
 <context>

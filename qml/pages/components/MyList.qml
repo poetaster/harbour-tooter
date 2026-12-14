@@ -11,6 +11,22 @@ SilicaListView {
 
     property bool debug: false
     property string type
+    // Tag search mode: set on the search result views (#tag and word
+    // searches both render a tag timeline). Exposes "Follow #tag" and
+    // hides the "New Toot" / "Open in Browser" menu items.
+    property bool isTagSearch: false
+    // Whether the current account follows the tag shown by this timeline
+    property bool tagFollowing: false
+    // The tag name shown by this timeline, or "" for non-tag timelines
+    property string currentTag: {
+        if (type.indexOf("timelines/tag/") !== 0) return ""
+        var name = type.substring("timelines/tag/".length).split("?")[0]
+        try {
+            return decodeURIComponent(name)
+        } catch (e) {
+            return name
+        }
+    }
     property string title
     property string description
     property ListModel mdl: []
@@ -126,7 +142,7 @@ SilicaListView {
         }
         MenuItem {
             text: qsTr("New Toot")
-            visible: ! parent.profilePage
+            visible: ! parent.profilePage && !myList.isTagSearch
             onClicked: {
                 pageStack.push(Qt.resolvedUrl("../ConversationPage.qml"), {
                                    headerTitle: qsTr("New Toot"),
@@ -137,7 +153,7 @@ SilicaListView {
 
         MenuItem {
             text: qsTr("Open in Browser")
-            visible: typeof mainPage === 'undefined'
+            visible: typeof mainPage === 'undefined' && !myList.isTagSearch
             onClicked: {
                 Qt.openUrlExternally(url)
             }
@@ -147,6 +163,24 @@ SilicaListView {
             text: qsTr("Reload")
             onClicked: {
                 loadData("prepend")
+            }
+        }
+
+        // Follow / unfollow the tag shown by this search result timeline
+        MenuItem {
+            text: myList.tagFollowing
+                  ? qsTr("Unfollow #%1").arg(myList.currentTag)
+                  : qsTr("Follow #%1").arg(myList.currentTag)
+            visible: myList.isTagSearch && myList.currentTag.length > 0
+            onClicked: {
+                if (debug) console.log((myList.tagFollowing ? "Unfollow " : "Follow ") + "#" + myList.currentTag)
+                worker.sendMessage({
+                    "conf": Logic.conf,
+                    "method": "POST",
+                    "params": [],
+                    "action": "tags/" + encodeURIComponent(myList.currentTag)
+                             + (myList.tagFollowing ? "/unfollow" : "/follow")
+                })
             }
         }
     }
@@ -222,6 +256,24 @@ SilicaListView {
         id: worker
         source: "../../lib/Worker.js"
         onMessage: {
+            // Hashtag follow / unfollow result
+            if (messageObject.action && messageObject.action.match(/^tags\/.+\/(un)?follow$/)) {
+                if (messageObject.success) {
+                    tagFollowing = messageObject.followed === true
+                    if (debug) console.log("#" + currentTag + (tagFollowing ? " followed" : " unfollowed"))
+                    // Refresh the "Hashtags" tab so the change shows up directly
+                    if (tagFollowing && typeof tlHashtags !== "undefined")
+                        tlHashtags.reload()
+                }
+                return
+            }
+            //  single tag
+            if (messageObject.action && messageObject.action.match(/^tags\/[^\/]+$/) && messageObject.success) {
+                tagFollowing = messageObject.following === true
+                if (debug) console.log("#" + currentTag + " following=" + tagFollowing)
+                return
+            }
+
             if (messageObject.error){
                 if (debug) console.log(JSON.stringify(messageObject))
             } else {
@@ -276,6 +328,20 @@ SilicaListView {
                 linkprev = maxlink
                 linknext = minlink
             }
+        }
+    }
+
+    // Fetch the follow state of the tag when a tag search view is set up,
+    // so the pull-down menu can offer Follow or Unfollow
+    onTypeChanged: {
+        if (isTagSearch && currentTag.length > 0) {
+            if (debug) console.log("Querying follow state of #" + currentTag)
+            worker.sendMessage({
+                "conf": Logic.conf,
+                "method": "GET",
+                "params": [],
+                "action": "tags/" + encodeURIComponent(currentTag)
+            })
         }
     }
 

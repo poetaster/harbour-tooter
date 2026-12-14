@@ -259,6 +259,8 @@ Page {
                 MyList {
                     id: view
                     mdl: ListModel {}
+                    // Tag search results: offer "Follow #tag" and hide composer/browser items
+                    isTagSearch: true
                     width: parent.width
                     height: parent.height
                     onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
@@ -333,6 +335,9 @@ Page {
                 MyList {
                     id: view3
                     mdl: ListModel {}
+                    // Word search results render a tag timeline as well, so the
+                    // same "Follow #tag" / hidden items apply
+                    isTagSearch: true
                     width: parent.width
                     height: parent.height
                     onOpenDrawer:  infoPanel.open = setDrawer

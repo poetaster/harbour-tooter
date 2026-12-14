@@ -26,7 +26,10 @@ Contributions to this project are very welcome, since there are still many thing
 ## License
 Licensed under GNU GPLv3
 
+## Harpoon Install
 [![Add to Harpoon](add-to-harpoon.png)](https://github.com/JuhaniLehtimaeki/Harpoon)
+
+If you use Harpoon, you can install from the releases here with the above qr code.
 
 ## Funding
 The SailfishOS Community Team is on Liberapay

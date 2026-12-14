@@ -110,6 +110,46 @@ WorkerScript.onMessage = function(msg) {
         return;
     }
 
+    /** POST: follow / unfollow hashtag (Mastodon 4.0+) */
+
+    var tagFollowMatch = (msg.method === "POST" && msg.action)
+                         ? msg.action.match(/^tags\/(.+)\/(un)?follow$/) : null
+    if (tagFollowMatch) {
+        API.post(msg.action, function(data, status) {
+            WorkerScript.sendMessage({
+                'action': msg.action,
+                'method': 'POST',
+                'success': status === 200,
+                'status': status,
+                'tag': tagFollowMatch[1],
+                'followed': status === 200 && tagFollowMatch[2] === undefined
+            });
+        });
+        return;
+    }
+
+    /** GET: single tag, includes the follow state of the current account */
+
+    var singleTagMatch = msg.action ? msg.action.match(/^tags\/([^\/]+)$/) : null
+    if (singleTagMatch && (!msg.method || msg.method === "GET")) {
+        API.get(msg.action, function(data, status) {
+            WorkerScript.sendMessage({
+                'action': msg.action,
+                'success': status === 200,
+                'status': status,
+                'tag': singleTagMatch[1],
+                'following': data ? data.following === true : false
+            });
+        }, function(status) {
+            WorkerScript.sendMessage({
+                'action': msg.action,
+                'success': false,
+                'status': status
+            });
+        });
+        return;
+    }
+
     /** POST statuses */
 
     if (msg.method === "POST"){

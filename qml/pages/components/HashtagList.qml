@@ -3,7 +3,9 @@ import Sailfish.Silica 1.0
 import "../../lib/API.js" as Logic
 
 // The hashtags the user follows (Mastodon 4.0+, GET /api/v1/followed_tags).
-// Tapping a hashtag opens its timeline.
+// Tapping a hashtag delegate opens its timeline.
+// Press and hold the delegate to unfollow this hashtag
+
 SilicaListView {
     id: hashtagList
 
@@ -25,6 +27,11 @@ SilicaListView {
             text: qsTr("Reload")
             onClicked: hashtagList.reload()
         }
+    }
+
+    // Confirmation for unfollowing a hashtag
+    RemorseItem {
+        id: remorseUnfollow
     }
 
     delegate: ListItem {
@@ -61,6 +68,24 @@ SilicaListView {
             }
         }
 
+        menu: ContextMenu {
+            MenuItem {
+                text: qsTr("Unfollow #%1").arg(model.tag_name)
+                onClicked: {
+                    remorseUnfollow.execute(delegate,
+                            qsTr("Unfollow #%1").arg(model.tag_name),
+                            function() {
+                                tagWorker.sendMessage({
+                                    "conf": Logic.conf,
+                                    "method": "POST",
+                                    "params": [],
+                                    "action": "tags/" + encodeURIComponent(model.tag_name) + "/unfollow"
+                                })
+                            })
+                }
+            }
+        }
+
         onClicked: pageStack.push(Qt.resolvedUrl("../HashtagPage.qml"), { "tag": model.tag_name })
     }
 
@@ -93,6 +118,26 @@ SilicaListView {
         id: tagWorker
         source: "../../lib/Worker.js"
         onMessage: {
+            // Unfollow result: remove the tag from the list when confirmed
+            if (messageObject.action && messageObject.action.match(/^tags\/.+\/unfollow$/)) {
+                if (messageObject.success && messageObject.followed === false) {
+                    var tag
+                    try {
+                        tag = decodeURIComponent(messageObject.tag)
+                    } catch (e) {
+                        tag = messageObject.tag
+                    }
+                    for (var i = tagModel.count - 1; i >= 0; i--) {
+                        if (tagModel.get(i).tag_name === tag) {
+                            tagModel.remove(i)
+                            break
+                        }
+                    }
+                    // Re-fetch the list next time the page is shown
+                    lastLoaded = 0
+                }
+                return
+            }
             if (messageObject.action !== "followed_tags") return
             loadTimeout.stop()
             hashtagList.loading = false
@@ -118,6 +163,7 @@ SilicaListView {
 
     // Called when the page is shown: follows made elsewhere show up,
     // without asking the server more than once a minute
+    // TO-DO, refactor the timers, preferably right out.
     function reloadIfStale() {
         if (Date.now() - lastLoaded > 60 * 1000)
             reload()

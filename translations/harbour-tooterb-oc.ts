@@ -379,7 +379,7 @@
     <name>ListsList</name>
     <message>
         <source>Lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Listas</translation>
     </message>
     <message>
         <source>Reload</source>
@@ -394,47 +394,43 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation>S'è possible pas de càrregar las listas</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Cap de lista</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation>Las listas que fas sus Mastodon se mòstran aquí</translation>
     </message>
     <message>
         <source>Edit list</source>
-        <translation type="unfinished"></translation>
+        <translation>Modificar la lista</translation>
     </message>
     <message>
         <source>Delete list</source>
-        <translation type="unfinished"></translation>
+        <translation>Suprimir la lista</translation>
     </message>
     <message>
         <source>Deleting list</source>
-        <translation type="unfinished"></translation>
+        <translation>Supression de la lista</translation>
     </message>
     <message>
         <source>Create list</source>
-        <translation type="unfinished"></translation>
+        <translation>Crear una lista</translation>
     </message>
     <message>
         <source>List title</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Títol de la lista</translation>
     </message>
     <message>
         <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizatz letras, chifras, emojis o espacis, mens de 70 caractèrs</translation>
     </message>
     <message>
         <source>Could not create the list. Check the connection and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>S'è possible pas de crear la lista. Verificatz la connexion e tornatz ensajar.</translation>
     </message>
 </context>
 <context>

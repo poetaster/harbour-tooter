@@ -418,23 +418,19 @@
     </message>
     <message>
         <source>Create list</source>
-        <translation type="unfinished"></translation>
+        <translation>Opprett liste</translation>
     </message>
     <message>
         <source>List title</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Listetittel</translation>
     </message>
     <message>
         <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruk bokstaver, siffer, emojis eller mellomrom, færre enn 70 tegn</translation>
     </message>
     <message>
         <source>Could not create the list. Check the connection and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke opprette listen. Sjekk tilkoblingen og prøv igjen.</translation>
     </message>
 </context>
 <context>

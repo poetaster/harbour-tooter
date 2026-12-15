@@ -382,7 +382,7 @@
     <name>ListsList</name>
     <message>
         <source>Lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Listy</translation>
     </message>
     <message>
         <source>Reload</source>
@@ -398,47 +398,43 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się załadować list</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak list</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation>Listy, które tworzysz na Mastodonie, są wyświetlane tutaj</translation>
     </message>
     <message>
         <source>Edit list</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytuj listę</translation>
     </message>
     <message>
         <source>Delete list</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń listę</translation>
     </message>
     <message>
         <source>Deleting list</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuwanie listy</translation>
     </message>
     <message>
         <source>Create list</source>
-        <translation type="unfinished"></translation>
+        <translation>Utwórz listę</translation>
     </message>
     <message>
         <source>List title</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa listy</translation>
     </message>
     <message>
         <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Używaj liter, cyfr, emoji lub spacji, mniej niż 70 znaków</translation>
     </message>
     <message>
         <source>Could not create the list. Check the connection and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się utworzyć listy. Sprawdź połączenie i spróbuj ponownie.</translation>
     </message>
 </context>
 <context>

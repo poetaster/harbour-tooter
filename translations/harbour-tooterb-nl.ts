@@ -379,7 +379,7 @@
     <name>ListsList</name>
     <message>
         <source>Lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijsten</translation>
     </message>
     <message>
         <source>Reload</source>
@@ -394,47 +394,43 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijsten konden niet worden geladen</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Geen lijsten</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijsten die je op Mastodon maakt, worden hier getoond</translation>
     </message>
     <message>
         <source>Edit list</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijst bewerken</translation>
     </message>
     <message>
         <source>Delete list</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijst verwijderen</translation>
     </message>
     <message>
         <source>Deleting list</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijst wordt verwijderd</translation>
     </message>
     <message>
         <source>Create list</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijst aanmaken</translation>
     </message>
     <message>
         <source>List title</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>Lijstnaam</translation>
     </message>
     <message>
         <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Gebruik letters, cijfers, emoji's of spaties, minder dan 70 tekens</translation>
     </message>
     <message>
         <source>Could not create the list. Check the connection and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>De lijst kon niet worden aangemaakt. Controleer de verbinding en probeer het opnieuw.</translation>
     </message>
 </context>
 <context>

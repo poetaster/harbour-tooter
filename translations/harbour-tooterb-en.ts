@@ -379,7 +379,7 @@
     <name>ListsList</name>
     <message>
         <source>Lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Lists</translation>
     </message>
     <message>
         <source>Reload</source>
@@ -394,47 +394,43 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not load lists</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation>No lists</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation>Lists you make on Mastodon are shown here</translation>
     </message>
     <message>
         <source>Edit list</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit list</translation>
     </message>
     <message>
         <source>Delete list</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete list</translation>
     </message>
     <message>
         <source>Deleting list</source>
-        <translation type="unfinished"></translation>
+        <translation>Deleting list</translation>
     </message>
     <message>
         <source>Create list</source>
-        <translation type="unfinished"></translation>
+        <translation>Create list</translation>
     </message>
     <message>
         <source>List title</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>List title</translation>
     </message>
     <message>
         <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Use letters, digits, emojis or spaces, fewer than 70 characters</translation>
     </message>
     <message>
         <source>Could not create the list. Check the connection and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not create the list. Check the connection and try again.</translation>
     </message>
 </context>
 <context>

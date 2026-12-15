@@ -465,7 +465,7 @@
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="11"/>
         <source>Lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Listat</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="30"/>
@@ -475,7 +475,7 @@
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="34"/>
         <source>Create list</source>
-        <translation type="unfinished"></translation>
+        <translation>Luo lista</translation>
     </message>
     <message numerus="yes">
         <location filename="../qml/pages/components/ListsList.qml" line="98"/>
@@ -488,52 +488,47 @@
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="108"/>
         <source>Edit list</source>
-        <translation type="unfinished"></translation>
+        <translation>Muokkaa listaa</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="118"/>
         <source>Delete list</source>
-        <translation type="unfinished"></translation>
+        <translation>Poista lista</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="121"/>
         <source>Deleting list</source>
-        <translation type="unfinished"></translation>
+        <translation>Poistetaan lista</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="141"/>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Listojen lataus epäonnistui</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="141"/>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Ei listoja</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="142"/>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation>Mastodossa luomasi listat näkyvät täällä</translation>
     </message>
     <message>
         <location filename="../qml/pages/components/ListsList.qml" line="182"/>
         <source>List title</source>
-        <translation type="unfinished"></translation>
+        <translation>Listan otsikko</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="193"/>
-        <source>Add</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="336"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="319"/>
         <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Käytä kirjaimia, numeroita, emojia tai välilyöntejä, vähemmän kuin 70 merkkiä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="366"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="349"/>
         <source>Could not create the list. Check the connection and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Listaa ei voitu luoda. Tarkista yhteys ja yritä uudelleen.</translation>
     </message>
 </context>
 <context>
@@ -612,12 +607,12 @@
         <translation>Suosittu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="473"/>
+        <location filename="../qml/pages/MainPage.qml" line="476"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="571"/>
+        <location filename="../qml/pages/MainPage.qml" line="574"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>

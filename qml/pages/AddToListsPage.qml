@@ -3,7 +3,7 @@ import Sailfish.Silica 1.0
 import "../lib/API.js" as Logic
 
 // Choose which of the user's lists an account is in. The lists the account
-// is already in are switched on. Changes are saved when the page is left:
+// is already are highlighted. Changes are saved when the page is left:
 // the account is added to the lists switched on and removed from the lists
 // switched off. Mastodon only lets you add accounts you follow.
 Page {

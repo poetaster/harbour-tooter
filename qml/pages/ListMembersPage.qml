@@ -3,8 +3,7 @@ import Sailfish.Silica 1.0
 import "../lib/API.js" as Logic
 
 // The accounts in one list (GET /api/v1/lists/:id/accounts), with their
-// profile picture and when they were last active. Mastodon tells the date
-// of an account's latest toot, so that is what "last active" means here.
+// profile picture and when they were last active by latest toot
 // Opened from the Lists page with "Edit list"; tap a member for the profile,
 // press and hold to remove the member from the list.
 Page {

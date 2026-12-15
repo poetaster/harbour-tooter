@@ -150,6 +150,21 @@ WorkerScript.onMessage = function(msg) {
         return;
     }
 
+    /** POST: create a list (POST /api/v1/lists) */
+
+    if (msg.method === "POST" && msg.action === "lists") {
+        API.post(msg.action, msg.params, function(data, status) {
+            WorkerScript.sendMessage({
+                'action': msg.action,
+                'method': 'POST',
+                'success': status === 200,
+                'status': status,
+                'data': data
+            });
+        });
+        return;
+    }
+
     /** POST statuses */
 
     if (msg.method === "POST"){

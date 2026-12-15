@@ -13,6 +13,10 @@ SilicaListView {
     property bool loadFailed: false
     property double lastLoaded: 0
 
+    // creating a list
+    property string createError: ""
+    property bool creating: false
+
     signal openDrawer (bool setDrawer)
 
     model: ListModel { id: listModel }
@@ -26,11 +30,15 @@ SilicaListView {
             text: qsTr("Reload")
             onClicked: listsList.reload()
         }
+        MenuItem {
+            text: qsTr("Create list")
+            onClicked: listsList.toggleCreate()
+        }
     }
 
     // Confirmation for deleting a list
     RemorseItem {
-        id: remorseDelete
+        id: remorseRemoveList
     }
 
     delegate: ListItem {
@@ -110,7 +118,7 @@ SilicaListView {
                 text: qsTr("Delete list")
                 onClicked: {
                     var listId = model.list_id
-                    remorseDelete.execute(delegate, qsTr("Deleting list"), function() {
+                    remorseRemoveList.execute(delegate, qsTr("Deleting list"), function() {
                         listWorker.sendMessage({
                                                    "conf": Logic.conf,
                                                    "method": "DELETE",
@@ -142,6 +150,63 @@ SilicaListView {
 
     VerticalScrollDecorator {}
 
+    // Create a list: input field at the bottom of the screen
+        height: createColumn.height + Theme.paddingLarge * 2
+   Column {
+            id: createBar
+            width: parent.width
+            spacing: Theme.paddingMedium
+            opacity: .5
+            height: createRow.height + Theme.paddingLarge * 2
+            anchors.bottom: parent.bottom
+
+            Label {
+                visible: createError !== ""
+                width: parent.width
+                leftPadding: Theme.horizontalPageMargin
+                rightPadding: Theme.horizontalPageMargin
+                text: createError
+                wrapMode: Text.Wrap
+                color: Theme.errorColor
+            }
+
+            Row {
+                id: createRow
+                width: parent.width
+                spacing: Theme.paddingLarge
+
+                TextField {
+                    id: createField
+                    width: parent.width
+                    text: ""
+                    placeholderText: qsTr("List title")
+                    color: Theme.highlightColor
+                    opacity: .8
+                    EnterKey.enabled: true
+                    EnterKey.highlighted: true
+                    EnterKey.iconSource: "image://theme/icon-m-accept"
+                    EnterKey.onClicked: listsList.submitCreate()
+                }
+
+                Button {
+                    id: addBtn
+                    text: qsTr("Add")
+                    onClicked: listsList.submitCreate()
+                }
+/*
+                Button {
+                    id: closeBtn
+                    text: ""
+                    width: Theme.iconSizeLarge + Theme.paddingLarge * 2
+                    icon.source: "image://theme/icon-m-close"
+                    icon.width: Theme.iconSizeSmall
+                    icon.height: Theme.iconSizeSmall
+                    onClicked: listsList.closeCreate()
+                }
+ */
+            }
+    }
+
     // Hide and show the navigation panel while scrolling, like the other timelines
     property real scrollOffset: 0
     onContentYChanged: {
@@ -155,6 +220,13 @@ SilicaListView {
         id: listWorker
         source: "../../lib/Worker.js"
         onMessage: {
+            // A list was created: reload to show it
+            if (messageObject.method === "POST" && messageObject.action === "lists") {
+                creating = false
+                createTimeout.stop()
+                listsList.reload()
+                return
+            }
             // A list deleted on the server: remove it here too
             if (messageObject.method === "DELETE" && messageObject.action
                     && messageObject.action.indexOf("lists/") === 0) {
@@ -220,11 +292,79 @@ SilicaListView {
             reload()
     }
 
+    // ---- Create a list ----
+
+    function toggleCreate() {
+        if (createBar.visible)
+            closeCreate()
+        else
+            openCreate()
+    }
+
+    function openCreate() {
+        createError = ""
+        createField.text = ""
+        createBar.visible = true
+        createField.forceActiveFocus()
+    }
+
+    function closeCreate() {
+        createBar.visible = false
+    }
+
+    // Title check: letters, digits, emojis, hyphens; spaces become hyphens;
+    // fewer than 70 characters. Returns "" when invalid.
+    function cleanTitle(raw) {
+        var name = ""
+        for (var i = 0; i < raw.length; i++) {
+            var code = raw.charCodeAt(i)
+            if (code === 0x20 || code === 0x09) name += "-"
+            else if (code >= 0x80) name += raw.charAt(i)
+            else if (code >= 0x30 && code <= 0x39
+                     || (code >= 0x41 && code <= 0x5a)
+                     || (code >= 0x61 && code <= 0x7a)
+                     || code === 0x2d) name += raw.charAt(i)
+            else return ""
+        }
+        if (name.length === 0 || name.length >= 70) return ""
+        return name
+    }
+
+    function submitCreate() {
+        var name = cleanTitle(createField.text)
+        if (name === "") {
+            createError = qsTr("Use letters, digits, emojis or spaces, fewer than 70 characters")
+            return
+        }
+        createError = ""
+        createBar.visible = false
+        creating = true
+        createTimeout.restart()
+        listWorker.sendMessage({
+                                   "conf": Logic.conf,
+                                   "method": "POST",
+                                   "params": { "title": name },
+                                   "action": "lists"
+                               })
+    }
+
     // The worker sends no answer when no account is logged in
     Timer {
         id: loadTimeout
         interval: 30 * 1000
         onTriggered: listsList.loading = false
+    }
+
+    // The worker only answers when the request succeeded (API.post reports
+    // success only): assume it failed when nothing arrives in time
+    Timer {
+        id: createTimeout
+        interval: 15 * 1000
+        onTriggered: {
+            creating = false
+            createBar.visible = true
+            createError = qsTr("Could not create the list. Check the connection and try again.")
+        }
     }
 
     Timer {

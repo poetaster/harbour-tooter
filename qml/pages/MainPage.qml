@@ -460,7 +460,7 @@ Page {
         id: newToot
         width: Theme.iconSizeLarge
         height: width
-        visible: !isPortrait ? true : !infoPanel.open
+        visible: ( !isPortrait ? true : !infoPanel.open ) && slideshow.currentIndex !== 6 && slideshow.currentIndex !== 7
         icon.source: "image://theme/icon-l-add"
         anchors {
             right: (mainPage.isPortrait ? parent.right : infoPanel.left)

@@ -96,6 +96,58 @@
     </message>
 </context>
 <context>
+    <name>AddMembersPage</name>
+    <message>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name or username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n user(s) will be added when you leave this page</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Already in the list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No followed users found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only users you follow can be added to a list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search for accounts you already follow by name or username</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AddToListsPage</name>
+    <message>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not load lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists you make on Mastodon are shown here</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -257,6 +309,131 @@
     </message>
 </context>
 <context>
+    <name>ListMembersPage</name>
+    <message>
+        <source>No toots yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last active today</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last active yesterday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>Last active %n day(s) ago</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">重新加载</translation>
+    </message>
+    <message>
+        <source>Could not load members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This list has no accounts yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove user from list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Removing user</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ListPage</name>
+    <message>
+        <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ListsList</name>
+    <message>
+        <source>Lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation type="unfinished">重新加载</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n user(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not load lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists you make on Mastodon are shown here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not create the list. Check the connection and try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LoginPage</name>
     <message>
         <source>Login</source>
@@ -321,6 +498,10 @@
         <source>Conversation</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>MediaFullScreen</name>
@@ -374,10 +555,6 @@
         <translation>重新加载</translation>
     </message>
     <message>
-        <source>Open in Browser</source>
-        <translation>在浏览器打开个人简介</translation>
-    </message>
-    <message>
         <source>Nothing found</source>
         <translation>没有发现任何东西</translation>
     </message>
@@ -392,6 +569,10 @@
     <message>
         <source>Follow #%1</source>
         <translation>关注 #%1</translation>
+    </message>
+    <message>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

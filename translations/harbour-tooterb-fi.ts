@@ -4,23 +4,23 @@
 <context>
     <name>API</name>
     <message>
-        <location filename="../qml/lib/API.js" line="202"/>
+        <location filename="../qml/lib/API.js" line="216"/>
         <source>favourited</source>
         <translation>lisäsi suosikkeihin</translation>
     </message>
     <message>
-        <location filename="../qml/lib/API.js" line="214"/>
+        <location filename="../qml/lib/API.js" line="228"/>
         <source>followed you</source>
         <translation>seuraa sinua</translation>
     </message>
     <message>
-        <location filename="../qml/lib/API.js" line="224"/>
+        <location filename="../qml/lib/API.js" line="238"/>
         <source>boosted</source>
         <translation>jakoi</translation>
     </message>
     <message>
-        <location filename="../qml/lib/API.js" line="235"/>
-        <location filename="../qml/lib/API.js" line="237"/>
+        <location filename="../qml/lib/API.js" line="249"/>
+        <location filename="../qml/lib/API.js" line="251"/>
         <source>said</source>
         <translation>julkaisi</translation>
     </message>
@@ -118,6 +118,70 @@
         <location filename="../qml/pages/AboutPage.qml" line="143"/>
         <source>Italian Translation</source>
         <translation>Käännös italiaan</translation>
+    </message>
+</context>
+<context>
+    <name>AddMembersPage</name>
+    <message>
+        <location filename="../qml/pages/AddMembersPage.qml" line="81"/>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddMembersPage.qml" line="95"/>
+        <source>Search for accounts you already follow by name or username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddMembersPage.qml" line="103"/>
+        <source>Name or username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/AddMembersPage.qml" line="126"/>
+        <source>%n user(s) will be added when you leave this page</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddMembersPage.qml" line="191"/>
+        <source>Already in the list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddMembersPage.qml" line="215"/>
+        <source>No followed users found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddMembersPage.qml" line="216"/>
+        <source>Only users you follow can be added to a list</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AddToListsPage</name>
+    <message>
+        <location filename="../qml/pages/AddToListsPage.qml" line="70"/>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddToListsPage.qml" line="114"/>
+        <source>Could not load lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddToListsPage.qml" line="114"/>
+        <source>No lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AddToListsPage.qml" line="115"/>
+        <source>Lists you make on Mastodon are shown here</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -318,6 +382,161 @@
     </message>
 </context>
 <context>
+    <name>ListMembersPage</name>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="25"/>
+        <source>No toots yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="34"/>
+        <source>Last active today</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="36"/>
+        <source>Last active yesterday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/ListMembersPage.qml" line="38"/>
+        <source>Last active %n day(s) ago</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="39"/>
+        <source>Last active %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="49"/>
+        <source>Members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="54"/>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="67"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="143"/>
+        <source>Remove user from list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="146"/>
+        <source>Removing user</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="178"/>
+        <source>Could not load members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="178"/>
+        <source>No members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ListMembersPage.qml" line="179"/>
+        <source>This list has no accounts yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ListPage</name>
+    <message>
+        <location filename="../qml/pages/ListPage.qml" line="19"/>
+        <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ListsList</name>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="11"/>
+        <source>Lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="30"/>
+        <source>Reload</source>
+        <translation type="unfinished">Lataa uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="34"/>
+        <source>Create list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/components/ListsList.qml" line="98"/>
+        <source>%n user(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="108"/>
+        <source>Edit list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="118"/>
+        <source>Delete list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="121"/>
+        <source>Deleting list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="141"/>
+        <source>Could not load lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="141"/>
+        <source>No lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="142"/>
+        <source>Lists you make on Mastodon are shown here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="182"/>
+        <source>List title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="193"/>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="336"/>
+        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="366"/>
+        <source>Could not create the list. Check the connection and try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LoginPage</name>
     <message>
         <location filename="../qml/pages/LoginPage.qml" line="26"/>
@@ -373,27 +592,32 @@
         <translation>Kirjanmerkit</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="226"/>
+        <location filename="../qml/pages/MainPage.qml" line="234"/>
         <source>Search</source>
         <translation>Haku</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="236"/>
+        <location filename="../qml/pages/MainPage.qml" line="244"/>
         <source>@user or #term</source>
         <translation>@käyttäjä tai #termi</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="368"/>
+        <location filename="../qml/pages/MainPage.qml" line="355"/>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainPage.qml" line="425"/>
         <source>Trending</source>
         <translation>Suosittu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="414"/>
+        <location filename="../qml/pages/MainPage.qml" line="473"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainPage.qml" line="512"/>
+        <location filename="../qml/pages/MainPage.qml" line="571"/>
         <source>Conversation</source>
         <translation>Keskustelu</translation>
     </message>
@@ -446,43 +670,43 @@
 <context>
     <name>MyList</name>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="106"/>
+        <location filename="../qml/pages/components/MyList.qml" line="112"/>
         <source>Nothing found</source>
         <translation>Ei tuloksia</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="112"/>
+        <location filename="../qml/pages/components/MyList.qml" line="118"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="119"/>
+        <location filename="../qml/pages/components/MyList.qml" line="125"/>
         <source>My Profile</source>
         <translation>Oma profiili</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="144"/>
-        <location filename="../qml/pages/components/MyList.qml" line="148"/>
+        <location filename="../qml/pages/components/MyList.qml" line="151"/>
+        <location filename="../qml/pages/components/MyList.qml" line="156"/>
         <source>New Toot</source>
         <translation>Uusi viesti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="155"/>
-        <source>Open in Browser</source>
-        <translation>Avaa selaimessa</translation>
+        <location filename="../qml/pages/components/MyList.qml" line="172"/>
+        <source>Add user to list</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="163"/>
+        <location filename="../qml/pages/components/MyList.qml" line="183"/>
         <source>Reload</source>
         <translation>Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="172"/>
+        <location filename="../qml/pages/components/MyList.qml" line="192"/>
         <source>Unfollow #%1</source>
         <translation>Lopeta seuraaminen #%1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/MyList.qml" line="173"/>
+        <location filename="../qml/pages/components/MyList.qml" line="193"/>
         <source>Follow #%1</source>
         <translation>Seuraa #%1</translation>
     </message>
@@ -751,73 +975,73 @@
 <context>
     <name>ProfilePage</name>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="162"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="168"/>
         <source>About</source>
         <extracomment>If there&apos;s no good translation for &quot;About&quot;, use &quot;Details&quot; (in details about profile).</extracomment>
         <translation>Tietoja</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="241"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="247"/>
         <source>Followers</source>
         <extracomment>Will show as: &quot;35 Followers&quot;</extracomment>
         <translation>Seuraajat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="252"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="258"/>
         <source>Following</source>
         <extracomment>Will show as: &quot;23 Following&quot;</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="263"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="269"/>
         <source>Statuses</source>
         <extracomment>Will show as: &quot;115 Statuses&quot;</extracomment>
         <translation>Statukset</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="280"/>
-        <location filename="../qml/pages/ProfilePage.qml" line="283"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="286"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="289"/>
         <source>Mention</source>
         <translation>Maininta</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="295"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="301"/>
         <source>Unfollow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Lopeta seuraaminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="297"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="303"/>
         <source>Requested</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Pyydetty</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="299"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="305"/>
         <source>Follow</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Seuraa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="317"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="323"/>
         <source>Unmute</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Poista mykistys</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="319"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="325"/>
         <source>Mute</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Mykistä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="337"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="343"/>
         <source>Unblock</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Poista estäminen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProfilePage.qml" line="339"/>
+        <location filename="../qml/pages/ProfilePage.qml" line="345"/>
         <source>Block</source>
         <extracomment>Is a button. Keep it as short as possible.</extracomment>
         <translation>Estä</translation>
@@ -1068,7 +1292,7 @@
 <context>
     <name>harbour-tooterb</name>
     <message>
-        <location filename="../qml/harbour-tooterb.qml" line="70"/>
+        <location filename="../qml/harbour-tooterb.qml" line="76"/>
         <source>Conversation</source>
         <translation type="unfinished">Keskustelu</translation>
     </message>

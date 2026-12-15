@@ -96,6 +96,59 @@
     </message>
 </context>
 <context>
+    <name>AddMembersPage</name>
+    <message>
+        <source>Add user to list</source>
+        <translation>Legg bruker til listen</translation>
+    </message>
+    <message>
+        <source>Name or username</source>
+        <translation>Navn eller brukernavn</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n user(s) will be added when you leave this page</source>
+        <translation>
+            <numerusform>%n bruker legges til når du går ut av siden</numerusform>
+            <numerusform>%n brukere legges til når du går ut av siden</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Already in the list</source>
+        <translation>Allerede i listen</translation>
+    </message>
+    <message>
+        <source>No followed users found</source>
+        <translation>Fant ingen brukere du følger</translation>
+    </message>
+    <message>
+        <source>Only users you follow can be added to a list</source>
+        <translation>Bare brukere du følger, kan legges til i en liste</translation>
+    </message>
+    <message>
+        <source>Search for accounts you already follow by name or username</source>
+        <translation>Søk etter kontoer du allerede følger ved hjelp av navn eller brukernavn</translation>
+    </message>
+</context>
+<context>
+    <name>AddToListsPage</name>
+    <message>
+        <source>Add user to list</source>
+        <translation>Legg bruker til liste</translation>
+    </message>
+    <message>
+        <source>Could not load lists</source>
+        <translation>Kunne ikke laste lister</translation>
+    </message>
+    <message>
+        <source>No lists</source>
+        <translation>Ingen lister</translation>
+    </message>
+    <message>
+        <source>Lists you make on Mastodon are shown here</source>
+        <translation>Lister du lager på Mastodon, vises her</translation>
+    </message>
+</context>
+<context>
     <name>ConversationPage</name>
     <message>
         <source>Copy Link to Clipboard</source>
@@ -258,6 +311,133 @@
     </message>
 </context>
 <context>
+    <name>ListMembersPage</name>
+    <message>
+        <source>No toots yet</source>
+        <translation>Ingen toots ennå</translation>
+    </message>
+    <message>
+        <source>Last active today</source>
+        <translation>Sist aktiv i dag</translation>
+    </message>
+    <message>
+        <source>Last active yesterday</source>
+        <translation>Sist aktiv i går</translation>
+    </message>
+    <message numerus="yes">
+        <source>Last active %n day(s) ago</source>
+        <translation>
+            <numerusform>Sist aktiv for %n dag siden</numerusform>
+            <numerusform>Sist aktiv for %n dager siden</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Last active %1</source>
+        <translation>Sist aktiv %1</translation>
+    </message>
+    <message>
+        <source>Members</source>
+        <translation>Medlemmer</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message>
+        <source>Could not load members</source>
+        <translation>Kunne ikke laste medlemmer</translation>
+    </message>
+    <message>
+        <source>No members</source>
+        <translation>Ingen medlemmer</translation>
+    </message>
+    <message>
+        <source>This list has no accounts yet</source>
+        <translation>Listen har ingen kontoer ennå</translation>
+    </message>
+    <message>
+        <source>Remove user from list</source>
+        <translation>Fjern bruker fra listen</translation>
+    </message>
+    <message>
+        <source>Removing user</source>
+        <translation>Fjerner bruker</translation>
+    </message>
+    <message>
+        <source>Add user to list</source>
+        <translation>Legg bruker til listen</translation>
+    </message>
+</context>
+<context>
+    <name>ListPage</name>
+    <message>
+        <source>List</source>
+        <translation>Liste</translation>
+    </message>
+</context>
+<context>
+    <name>ListsList</name>
+    <message>
+        <source>Lists</source>
+        <translation>Lister</translation>
+    </message>
+    <message>
+        <source>Reload</source>
+        <translation>Last på nytt</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n user(s)</source>
+        <translation>
+            <numerusform>%n bruker</numerusform>
+            <numerusform>%n brukere</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not load lists</source>
+        <translation>Kunne ikke laste lister</translation>
+    </message>
+    <message>
+        <source>No lists</source>
+        <translation>Ingen lister</translation>
+    </message>
+    <message>
+        <source>Lists you make on Mastodon are shown here</source>
+        <translation>Lister du lager på Mastodon, vises her</translation>
+    </message>
+    <message>
+        <source>Edit list</source>
+        <translation>Rediger liste</translation>
+    </message>
+    <message>
+        <source>Delete list</source>
+        <translation>Slett liste</translation>
+    </message>
+    <message>
+        <source>Deleting list</source>
+        <translation>Sletter liste</translation>
+    </message>
+    <message>
+        <source>Create list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not create the list. Check the connection and try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>LoginPage</name>
     <message>
         <source>Login</source>
@@ -322,6 +502,10 @@
         <source>Conversation</source>
         <translation>Konversasjon</translation>
     </message>
+    <message>
+        <source>Add user to list</source>
+        <translation>Legg bruker til liste</translation>
+    </message>
 </context>
 <context>
     <name>MediaFullScreen</name>
@@ -371,10 +555,6 @@
         <translation>Ny toot</translation>
     </message>
     <message>
-        <source>Open in Browser</source>
-        <translation>Åpne i nettleser</translation>
-    </message>
-    <message>
         <source>Reload</source>
         <translation>Last på nytt</translation>
     </message>
@@ -393,6 +573,10 @@
     <message>
         <source>Follow #%1</source>
         <translation>Følg #%1</translation>
+    </message>
+    <message>
+        <source>Add user to list</source>
+        <translation>Legg bruker til liste</translation>
     </message>
 </context>
 <context>

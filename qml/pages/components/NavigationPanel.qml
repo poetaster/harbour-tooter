@@ -88,6 +88,13 @@ SilicaGridView {
             unread: false
         }
         ListElement {
+            icon: "../../images/icon-m-lists.svg?"
+            slug: "lists"
+            name: "Lists"
+            active: false
+            unread: false
+        }
+        ListElement {
             icon: "image://theme/icon-m-search?"
             slug: "search"
             name: "Search"

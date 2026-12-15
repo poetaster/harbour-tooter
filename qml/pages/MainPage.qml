@@ -61,7 +61,7 @@ Page {
                 //loader.sourceComponent = loading
                 //searchField.text = '@' + username
                 //tlSearch.search = searchField.text
-                // slideshow.positionViewAtIndex(6, ListView.SnapToItem)
+                // slideshow.positionViewAtIndex(7, ListView.SnapToItem)
             } else if (parsed.type !== "unknown") {
                 pageStack.pop(pageStack.find(function(page) {
                     var check = page.isFirstPage === true
@@ -114,7 +114,7 @@ Page {
             }
             onScrollToTop: {
                 // Scroll the corresponding list to top
-                var lists = [tlHome, tlNotifications, tlLocal, tlPublic, tlBookmarks, tlHashtags, null, tlTrending]
+                var lists = [tlHome, tlNotifications, tlLocal, tlPublic, tlBookmarks, tlHashtags, tlLists, null, tlTrending]
                 if (lists[vIndex]) {
                     lists[vIndex].positionViewAtBeginning()
                 }
@@ -190,6 +190,14 @@ Page {
 
         HashtagList {
             id: tlHashtags
+            width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
+            height: slideshow.itemHeight
+            onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
+        }
+
+        // The user's lists; tapping one opens its timeline
+        ListsList {
+            id: tlLists
             width: isPortrait ? slideshow.itemWidth : slideshow.itemWidth - Theme.itemSizeLarge
             height: slideshow.itemHeight
             onOpenDrawer: isPortrait ? infoPanel.open = setDrawer : infoPanel.open = true
@@ -301,8 +309,57 @@ Page {
                         model: suggestedModel
                         clip: true
                         quickScroll: false
+                        // Ids of the accounts in the results that the user follows
+                        property var followingIds: ({})
+
+                        // Ask which of the results the user follows, once the results have come in
+                        onCountChanged: relationshipTimer.restart()
+                        Timer {
+                            id: relationshipTimer
+                            interval: 500
+                            onTriggered: {
+                                var params = []
+                                for (var i = 0; i < suggestedModel.count; i++)
+                                    params.push({ "name": "id[]", "data": suggestedModel.get(i).account_id })
+                                if (params.length === 0) return
+                                relationshipWorker.sendMessage({
+                                                                   "action": "accounts/relationships",
+                                                                   "method": "GET",
+                                                                   "mode": "relationships",
+                                                                   "params": params,
+                                                                   "conf": Logic.conf
+                                                               })
+                            }
+                        }
+                        WorkerScript {
+                            id: relationshipWorker
+                            source: "../lib/Worker.js"
+                            onMessage: {
+                                if (messageObject.mode !== "relationships" || !messageObject.success) return
+                                var ids = {}
+                                for (var i = 0; i < messageObject.following.length; i++)
+                                    ids[messageObject.following[i]] = true
+                                predictionResults.followingIds = ids
+                            }
+                        }
+
                         delegate: ItemUser {
+                            id: userItem
                             rotation: 0
+                            // Press and hold an account you follow: add it to your lists
+                            menu: predictionResults.followingIds[String(model.account_id)] === true ? listMenu : null
+                            Component {
+                                id: listMenu
+                                ContextMenu {
+                                    MenuItem {
+                                        text: qsTr("Add user to list")
+                                        onClicked: pageStack.push(Qt.resolvedUrl("AddToListsPage.qml"), {
+                                                                      "accountId": String(model.account_id),
+                                                                      "accountName": "@" + model.account_acct
+                                                                  })
+                                    }
+                                }
+                            }
                             onClicked: {
                                 pageStack.push(Qt.resolvedUrl("ProfilePage.qml"), {
                                                    "display_name": model.account_display_name,
@@ -386,6 +443,8 @@ Page {
             navigation.slideshowIndexChanged(currentIndex)
             // Hashtags: pick up hashtags followed elsewhere
             if (currentIndex === 5) tlHashtags.reloadIfStale()
+            // Lists: pick up lists made or changed elsewhere
+            if (currentIndex === 6) tlLists.reloadIfStale()
         }
         anchors {
             fill: parent
@@ -427,13 +486,13 @@ Page {
         }
         if (test.length === 5 && (test[3] === "tags" || test[3] === "tag") ) {
             tlSearch.search = "#"+decodeURIComponent(test[4])
-            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
             navigation.navigateTo('search')
             if (debug) console.log("search tag")
 
         } else if (test.length === 4 && test[3][0] === "@" ) {
             tlSearch.search = decodeURIComponent("@"+test[3].substring(1)+"@"+test[2])
-            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
             navigation.navigateTo('search')
 
         } else {
@@ -452,14 +511,14 @@ Page {
         case "tag":
             // Navigate to tag timeline
             tlSearch.search = "#" + parsed.tag
-            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
             navigation.navigateTo('search')
             break
 
         case "profile":
             // Search for profile with full acct
             tlSearch.search = "@" + parsed.acct
-            slideshow.positionViewAtIndex(6, ListView.SnapToItem)
+            slideshow.positionViewAtIndex(7, ListView.SnapToItem)
             navigation.navigateTo('search')
             break
 

@@ -149,11 +149,7 @@ var modelTLbookmarks = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynam
 
 /*
  * Split an emoji at the start of a title from the rest, e.g. "🐘 Friends"
- * gives { emoji: "🐘", text: "Friends" }. Mastodon lists have no icon of
- * their own, so people often start the title with one. Handles emoji outside
- * the BMP (surrogate pairs), common BMP symbols, variation selectors, skin
- * tones, keycaps, joined (ZWJ) emoji and flags. A title that is only an
- * emoji is kept as the text too.
+ * gives { emoji: "🐘", text: "Friends" }. 
  */
 function splitLeadingEmoji(title) {
     var s = String(title || "")

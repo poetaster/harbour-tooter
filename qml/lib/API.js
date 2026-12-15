@@ -147,6 +147,24 @@ var modelTLnotifications = Qt.createQmlObject('import QtQuick 2.0; ListModel { d
 var modelTLsearch = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 var modelTLbookmarks = Qt.createQmlObject('import QtQuick 2.0; ListModel { dynamicRoles: true }', Qt.application, 'InternalQmlObject');
 
+/*
+ * Split an emoji at the start of a title from the rest, e.g. "🐘 Friends"
+ * gives { emoji: "🐘", text: "Friends" }. Mastodon lists have no icon of
+ * their own, so people often start the title with one. Handles emoji outside
+ * the BMP (surrogate pairs), common BMP symbols, variation selectors, skin
+ * tones, keycaps, joined (ZWJ) emoji and flags. A title that is only an
+ * emoji is kept as the text too.
+ */
+function splitLeadingEmoji(title) {
+    var s = String(title || "")
+    var re = /^((?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[©®‼⁉™ℹ←-⇿⌚-⏿Ⓜ■-➿⤴⤵⬀-⯿〰〽㊗㊙]|[#*0-9](?=️?⃣))(?:️|⃣|\uD83C[\uDFFB-\uDFFF])*(?:\uD83C[\uDDE6-\uDDFF])?(?:‍(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[☀-➿])(?:️|\uD83C[\uDFFB-\uDFFF])*)*)\s*/
+    var m = re.exec(s)
+    if (!m)
+        return { emoji: "", text: s }
+    var rest = s.substring(m[0].length)
+    return { emoji: m[1], text: rest.length ? rest : s }
+}
+
 function clearModels() {
     [modelTLhome, modelTLpublic, modelTLlocal, modelTLnotifications, modelTLsearch, modelTLbookmarks]
         .forEach(function(m) { m.clear() })

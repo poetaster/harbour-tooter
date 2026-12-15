@@ -154,6 +154,12 @@ WorkerScript.onMessage = function(msg) {
 
     if (msg.method === "POST"){
         API.post(msg.action, msg.params, function(data) {
+          // This is the wrong order? need to revisit this
+          // Accounts added to a list: tell the members page so it can reload
+            if (msg.mode === "addListMembers") {
+                WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'count': msg.count || 0 })
+                return
+            }
             if (msg.bgAction){
             } else if (msg.action === "statuses") {
                 // status posted
@@ -193,8 +199,7 @@ WorkerScript.onMessage = function(msg) {
                     var history = tags[t].history || []
                     for (var h = 0; h < history.length; h++)
                         uses += parseInt(history[h].uses, 10) || 0
-                    msg.model.append({ id: tags[t].name, tag_name: tags[t].name,
-                                       tag_url: tags[t].url || "", tag_uses: uses })
+                    msg.model.append({ id: tags[t].name, tag_name: tags[t].name, tag_url: tags[t].url || "", tag_uses: uses })
                 }
                 msg.model.sync()
             }
@@ -202,9 +207,85 @@ WorkerScript.onMessage = function(msg) {
             return
         }
 
-        // Handle requests for lists
+        // Handle requests for lists NOOP
         if (msg.action === "v1/lists" && msg.mode === "list" ) {
 
+        }
+        // The user's lists, sorted by title. The number of accounts in each
+        // list comes afterwards, one message per list ("listMembers")
+        if (msg.action === "lists" && msg.mode === "followedLists") {
+
+            var lists = Array.isArray(data) ? data.slice() : []
+            lists.sort(function(a, b) {
+                return a.title.toLowerCase().localeCompare( b.title.toLowerCase() )
+            })
+
+            if (msg.model) {
+                msg.model.clear()
+                for (var l = 0; l < lists.length; l++) {
+                    msg.model.append({
+                      id: String(lists[l].id),
+                      list_id: String(lists[l].id),
+                      list_title: lists[l].title || "", list_members: -1
+                    })
+                }
+                msg.model.sync()
+            }
+            // premature return?
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'itemsCount': lists.length })
+
+            if (!msg.skipCounts) lists.forEach(function(list) {
+                // limit=0 gives all accounts in the list without paging
+                API.get("lists/" + list.id + "/accounts", [{ "name": "limit", "data": 0 }],
+                  function(accounts) {
+                    WorkerScript.sendMessage(
+                      { 'action': msg.action, 
+                        'mode': "listMembers", 
+                        'listId': String(list.id),
+                        'count': Array.isArray(accounts) ? accounts.length : 0 }
+                    )
+                  }
+                )
+            })
+            return
+        }
+        // Relationships to accounts (e.g. search results): whether the user follows them
+        if (msg.mode === "relationships") {
+            var following = []
+            var rels = Array.isArray(data) ? data : []
+            for (var ri = 0; ri < rels.length; ri++) {
+                if (rels[ri] && rels[ri].following) {
+                  following.push(String(rels[ri].id))
+                }
+            }
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'following': following })
+            return
+        }
+        // The user's lists that one account is in (GET accounts/:id/lists)
+        if (msg.mode === "accountLists") {
+            var inLists = []
+            var al = Array.isArray(data) ? data : []
+            for (var ai = 0; ai < al.length; ai++){
+              inLists.push(String(al[ai].id))
+            }
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'listIds': inLists })
+            return
+        }
+        // The accounts in one list, with the date of each account's latest toot
+        if (msg.mode === "listMemberAccounts") {
+            var members = Array.isArray(data) ? data : []
+            if (msg.model) {
+                msg.model.clear()
+                for (var mi = 0; mi < members.length; mi++) {
+                    var member = parseAccounts({}, '', members[mi])
+                    member['id'] = member['account_id']
+                    member['account_last_status_at'] = members[mi].last_status_at || ""
+                    msg.model.append(member)
+                }
+                msg.model.sync()
+            }
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': true, 'itemsCount': members.length })
+            return
         }
         // Handle v2/search for URL resolution from external sources
         if (msg.action === "v2/search" && msg.mode === "resolveUrl") {
@@ -340,6 +421,10 @@ WorkerScript.onMessage = function(msg) {
         // Followed hashtags: a server older than Mastodon 4.0 answers 404
         if (msg.action === "followed_tags")
             WorkerScript.sendMessage({ 'action': msg.action, 'success': false, 'status': status })
+        // Lists and list members: tell the page that loading failed
+        if ((msg.action === "lists" && msg.mode === "followedLists") || msg.mode === "listMemberAccounts"
+                || msg.mode === "accountLists")
+            WorkerScript.sendMessage({ 'action': msg.action, 'mode': msg.mode, 'success': false, 'status': status })
     })
 }
 

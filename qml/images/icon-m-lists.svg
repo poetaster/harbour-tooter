@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>icon-m-lists</title>
+  <!-- Lists: three bullets with lines. Made for harbour-tooterb, GPL-3.0 like the rest of the app. -->
+  <rect width="64" height="64" fill="#fff" fill-opacity="0"/>
+  <g fill="#fff">
+    <circle cx="15" cy="19" r="3.5"/>
+    <circle cx="15" cy="32" r="3.5"/>
+    <circle cx="15" cy="45" r="3.5"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+    <path d="M25,19 L51,19"/>
+    <path d="M25,32 L51,32"/>
+    <path d="M25,45 L51,45"/>
+  </g>
+</svg>

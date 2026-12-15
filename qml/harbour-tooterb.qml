@@ -53,6 +53,12 @@ ApplicationWindow {
     // Instance max characters - fetched from server, default to 500
     property int instanceMaxChars: 500
 
+    // For requests that must finish after the page that made them is closed
+    // (e.g. saving list changes when leaving the page)
+    function sendInBackground(msg) {
+        worker.sendMessage(msg)
+    }
+
     WorkerScript {
         id: worker
         source: "./lib/Worker.js"
@@ -174,7 +180,7 @@ ApplicationWindow {
             //loader.sourceComponent = loading
             //searchField.text = '@' + username
             //tlSearch.search = searchField.text
-            // slideshow.positionViewAtIndex(6, ListView.SnapToItem)
+            // slideshow.positionViewAtIndex(7, ListView.SnapToItem)
         } else if (parsed.type !== "unknown") {
             pageStack.pop(pageStack.find(function(page) {
                 var check = page.isFirstPage === true

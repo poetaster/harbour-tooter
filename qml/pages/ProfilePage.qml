@@ -142,6 +142,10 @@ Page {
         type: "accounts/"+user_id+"/statuses"
         vars: {}
         conf: Logic.conf
+        // Only accounts the user follows can be added to a list
+        canAddToList: profilePage.following && profilePage.user_id !== ""
+        listAccountId: profilePage.user_id
+        listAccountName: "@" + profilePage.username
         anchors {
             top: parent.top
             bottom: profileExpander.top

@@ -187,23 +187,6 @@ SilicaListView {
                     EnterKey.iconSource: "image://theme/icon-m-accept"
                     EnterKey.onClicked: listsList.submitCreate()
                 }
-
-                Button {
-                    id: addBtn
-                    text: qsTr("Add")
-                    onClicked: listsList.submitCreate()
-                }
-/*
-                Button {
-                    id: closeBtn
-                    text: ""
-                    width: Theme.iconSizeLarge + Theme.paddingLarge * 2
-                    icon.source: "image://theme/icon-m-close"
-                    icon.width: Theme.iconSizeSmall
-                    icon.height: Theme.iconSizeSmall
-                    onClicked: listsList.closeCreate()
-                }
- */
             }
     }
 

@@ -11,6 +11,8 @@ SilicaListView {
 
     property bool debug: false
     property string type
+    // REFACTOR this is an issue that stems from mixing search in with List views
+    // using list type should also help
     // Tag search mode: set on the search result views (#tag and word
     // searches both render a tag timeline). Exposes "Follow #tag" and
     // hides the "New Toot" / "Open in Browser" menu items.
@@ -114,14 +116,15 @@ SilicaListView {
         id: mainPulleyMenu
         MenuItem {
             text: qsTr("Settings")
-            visible: ! parent.profilePage
+            visible:  parent.id !== "profilePage"
             onClicked: {
                 pageStack.push(Qt.resolvedUrl("../SettingsPage.qml"), {})
             }
         }
         MenuItem {
             text: qsTr("My Profile")
-            visible: ! parent.profilePage
+            // wrong
+            visible:  parent.id !== "profilePage"
             onClicked: {
                 var activeAccount = Logic.conf.accounts && Logic.conf.accounts[Logic.conf.activeAccount]
                 if (activeAccount && activeAccount.userInfo) {
@@ -146,7 +149,8 @@ SilicaListView {
         }
         MenuItem {
             text: qsTr("New Toot")
-            visible: ! parent.profilePage && !myList.isTagSearch
+            // wrong for the first part
+            visible:  parent.id !== "profilePage" && !myList.isTagSearch
             onClicked: {
                 pageStack.push(Qt.resolvedUrl("../ConversationPage.qml"), {
                                    headerTitle: qsTr("New Toot"),
@@ -154,7 +158,8 @@ SilicaListView {
                                })
             }
         }
-
+/*
+ * only makes sense on conversation page
         MenuItem {
             text: qsTr("Open in Browser")
             visible: typeof mainPage === 'undefined' && !myList.isTagSearch
@@ -162,7 +167,7 @@ SilicaListView {
                 Qt.openUrlExternally(url)
             }
         }
-
+*/
         MenuItem {
             text: qsTr("Add user to list")
             visible: myList.canAddToList

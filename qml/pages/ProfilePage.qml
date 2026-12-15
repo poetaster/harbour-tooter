@@ -29,14 +29,19 @@ Page {
     property bool muting: false
     property bool domain_blocking: false
     property date created_at
-    property bool debug: false
+    property bool debug: true
 
+
+    // The effective value will be restricted by ApplicationWindow.allowedOrientations
+    allowedOrientations: Orientation.All
     WorkerScript {
         id: worker
         source: "../lib/Worker.js"
         onMessage: {
-            if (debug) console.log(JSON.stringify(messageObject))
-            if(messageObject.action.indexOf("accounts/search") > -1 ){
+
+            if (debug) console.log(JSON.stringify(messageObject.action))
+
+            if(messageObject.action === "accounts/search/" ){
                 user_id = messageObject.data.id
                 followers_count = messageObject.data.followers_count
                 following_count = messageObject.data.following_count
@@ -55,7 +60,6 @@ Page {
             }
 
             if(messageObject.action === "accounts/relationships/"){
-                if (debug) console.log(JSON.stringify(messageObject))
                 following = messageObject.data.following
                 requested = messageObject.data.requested
                 followed_by = messageObject.data.followed_by
@@ -100,8 +104,6 @@ Page {
         }
     }
 
-    // The effective value will be restricted by ApplicationWindow.allowedOrientations
-    allowedOrientations: Orientation.All
     Component.onCompleted: {
         if (user_id) {
             worker.sendMessage({

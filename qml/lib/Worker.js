@@ -161,6 +161,13 @@ WorkerScript.onMessage = function(msg) {
                 'status': status,
                 'data': data
             });
+        }, function(status) {
+            WorkerScript.sendMessage({
+                'action': msg.action,
+                'method': 'POST',
+                'success': false,
+                'status': status
+            });
         });
         return;
     }

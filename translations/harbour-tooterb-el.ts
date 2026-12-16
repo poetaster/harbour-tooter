@@ -137,15 +137,15 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Δεν ήταν δυνατή η φόρτωση των λιστών</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Καμία λίστα</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Οι λίστες που δημιουργείτε στο Mastodon εμφανίζονται εδώ</translation>
     </message>
 </context>
 <context>
@@ -233,11 +233,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation>Emoji</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation>Κτυπήστε για εισαγωγή</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -425,12 +425,16 @@
         <translation>Τίτλος λίστας</translation>
     </message>
     <message>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>Χρησιμοποιήστε γράμματα, ψηφία, emoji ή κενά, λιγότερα από 70 χαρακτήρες</translation>
-    </message>
-    <message>
         <source>Could not create the list. Check the connection and try again.</source>
         <translation>Δεν ήταν δυνατή η δημιουργία της λίστας. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

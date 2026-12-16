@@ -137,15 +137,15 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Impossible de charger les listes</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aucune liste</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Les listes que vous créez sur Mastodon s&apos;affichent ici</translation>
     </message>
 </context>
 <context>
@@ -233,11 +233,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation>Emojis</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation>Appuyez pour insérer</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -402,7 +402,7 @@
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation>Les listes que vous créez sur Mastodon s'affichent ici</translation>
+        <translation>Les listes que vous créez sur Mastodon s&apos;affichent ici</translation>
     </message>
     <message>
         <source>Edit list</source>
@@ -425,12 +425,16 @@
         <translation>Titre de la liste</translation>
     </message>
     <message>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>Utilisez des lettres, des chiffres, des émojis ou des espaces, moins de 70 caractères</translation>
-    </message>
-    <message>
         <source>Could not create the list. Check the connection and try again.</source>
         <translation>Impossible de créer la liste. Vérifiez la connexion et réessayez.</translation>
+    </message>
+    <message>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

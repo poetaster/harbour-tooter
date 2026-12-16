@@ -138,15 +138,15 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Није могуће учитати листе</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Нема листи</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Листе које направите на Mastodon-у приказују се овде</translation>
     </message>
 </context>
 <context>
@@ -234,11 +234,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation>Емотикони</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation>Тапни за убацивање</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -260,7 +260,7 @@
     </message>
     <message>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Освежи</translation>
     </message>
     <message numerus="yes">
         <source>%n post(s) in the past week</source>
@@ -344,7 +344,7 @@
     </message>
     <message>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Освежи</translation>
     </message>
     <message>
         <source>Could not load members</source>
@@ -429,12 +429,16 @@
         <translation>Назив листе</translation>
     </message>
     <message>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>Користи слова, цифре, емоџије или размаке, мање од 70 карактера</translation>
-    </message>
-    <message>
         <source>Could not create the list. Check the connection and try again.</source>
         <translation>Није могуће направити листу. Провери везу и покушај поново.</translation>
+    </message>
+    <message>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -556,7 +560,7 @@
     </message>
     <message>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Освежи</translation>
     </message>
     <message>
         <source>Nothing found</source>

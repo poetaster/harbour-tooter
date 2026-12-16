@@ -16,6 +16,14 @@ SilicaListView {
     // creating a list
     property string createError: ""
     property bool creating: false
+    // a list was created while the lists were loading: load them once more
+    property bool reloadPending: false
+    property bool canCreate: !creating
+                             && (createField.text.trim().length > 0 || createField.inputMethodComposing)
+    // open the account search when the list has been created, unless the user
+    // has gone to another page in the meantime
+    property bool addMembersNext: false
+    property var createPage: null
 
     signal openDrawer (bool setDrawer)
 
@@ -145,20 +153,38 @@ SilicaListView {
     BusyIndicator {
         size: BusyIndicatorSize.Large
         anchors.centerIn: parent
-        running: listsList.loading && listsList.count === 0
+        running: (listsList.loading && listsList.count === 0) || listsList.addMembersNext
     }
 
     VerticalScrollDecorator {}
 
+    // Room below the last list, so the input field does not cover it
+    footer: Item {
+        width: listsList.width
+        height: createBar.visible ? createBar.height : 0
+    }
+
     // Create a list: input field at the bottom of the screen
+    Item {
+        id: createBar
+        visible: false
+        width: parent.width
         height: createColumn.height + Theme.paddingLarge * 2
-   Column {
-            id: createBar
+        anchors.bottom: parent.bottom
+
+        // Dims the lists behind the field
+        Rectangle {
+            anchors.fill: parent
+            color: Theme.overlayBackgroundColor
+            opacity: .8
+        }
+
+        Column {
+            id: createColumn
             width: parent.width
             spacing: Theme.paddingMedium
-            opacity: .5
-            height: createRow.height + Theme.paddingLarge * 2
-            anchors.bottom: parent.bottom
+            opacity: .9
+            anchors.verticalCenter: parent.verticalCenter
 
             Label {
                 visible: createError !== ""
@@ -173,21 +199,51 @@ SilicaListView {
             Row {
                 id: createRow
                 width: parent.width
-                spacing: Theme.paddingLarge
+
+                // An emoji first in the title is shown as the list's icon
+                IconButton {
+                    id: emojiButton
+                    width: Theme.itemSizeSmall
+                    height: Theme.itemSizeSmall
+                    icon {
+                        source: "../../images/icon-m-emoji.svg?"
+                        color: Theme.primaryColor
+                        width: Theme.iconSizeSmallPlus
+                        fillMode: Image.PreserveAspectFit
+                    }
+                    onClicked: {
+                        Qt.inputMethod.commit()
+                        pageStack.push(Qt.resolvedUrl("EmojiSelect.qml"), { "textField": createField })
+                    }
+                }
 
                 TextField {
                     id: createField
-                    width: parent.width
+                    width: parent.width - emojiButton.width
+                    textLeftMargin: Theme.paddingSmall
                     text: ""
                     placeholderText: qsTr("List title")
                     color: Theme.highlightColor
-                    opacity: .8
-                    EnterKey.enabled: true
+                    opacity: .96
+                    EnterKey.enabled: listsList.canCreate
                     EnterKey.highlighted: true
                     EnterKey.iconSource: "image://theme/icon-m-accept"
-                    EnterKey.onClicked: listsList.submitCreate()
+                    EnterKey.onClicked: listsList.submitCreate(false)
                 }
             }
+
+            // Create the list and go on to search for accounts to add to it
+            IconButton {
+                id: createNextButton
+                anchors {
+                    right: parent.right
+                    rightMargin: Theme.horizontalPageMargin
+                }
+                icon.source: "image://theme/icon-m-forward"
+                enabled: listsList.canCreate
+                onClicked: listsList.submitCreate(true)
+            }
+        }
     }
 
     // Hide and show the navigation panel while scrolling, like the other timelines
@@ -207,7 +263,23 @@ SilicaListView {
             if (messageObject.method === "POST" && messageObject.action === "lists") {
                 creating = false
                 createTimeout.stop()
-                listsList.reload()
+                if (messageObject.success) {
+                    // also when the answer came after the timeout
+                    if (createError !== "") closeCreate()
+                    listsList.reloadSoon()
+                    if (addMembersNext && messageObject.data && pageStack.currentPage === createPage)
+                        openAddMembers(String(messageObject.data.id), messageObject.data.title)
+                    addMembersNext = false
+                } else {
+                    showCreateError(messageObject.status
+                                    ? qsTr("The server did not create the list (error %1)").arg(messageObject.status)
+                                    : qsTr("Could not create the list. Check the connection and try again."))
+                }
+                return
+            }
+            // Accounts were added to a new list: reload to show how many
+            if (messageObject.mode === "addListMembers") {
+                listsList.reloadSoon()
                 return
             }
             // A list deleted on the server: remove it here too
@@ -240,6 +312,7 @@ SilicaListView {
             listsList.loadFailed = !messageObject.success
             if (messageObject.success)
                 listsList.lastLoaded = Date.now()
+            listsList.reloadIfPending()
         }
     }
 
@@ -268,6 +341,18 @@ SilicaListView {
                                })
     }
 
+    // Reload now, or when the loading in progress is done
+    function reloadSoon() {
+        if (loading) reloadPending = true
+        else reload()
+    }
+
+    function reloadIfPending() {
+        if (!reloadPending) return
+        reloadPending = false
+        reload()
+    }
+
     // Called when the page is shown: lists made or changed elsewhere show up,
     // without asking the server more than once a minute
     function reloadIfStale() {
@@ -292,36 +377,28 @@ SilicaListView {
     }
 
     function closeCreate() {
+        createError = ""
         createBar.visible = false
     }
 
-    // Title check: letters, digits, emojis, hyphens; spaces become hyphens;
-    // fewer than 70 characters. Returns "" when invalid.
-    function cleanTitle(raw) {
-        var name = ""
-        for (var i = 0; i < raw.length; i++) {
-            var code = raw.charCodeAt(i)
-            if (code === 0x20 || code === 0x09) name += "-"
-            else if (code >= 0x80) name += raw.charAt(i)
-            else if (code >= 0x30 && code <= 0x39
-                     || (code >= 0x41 && code <= 0x5a)
-                     || (code >= 0x61 && code <= 0x7a)
-                     || code === 0x2d) name += raw.charAt(i)
-            else return ""
-        }
-        if (name.length === 0 || name.length >= 70) return ""
-        return name
+    // Show the field again, with the title still in it
+    function showCreateError(message) {
+        addMembersNext = false
+        createError = message
+        createBar.visible = true
     }
 
-    function submitCreate() {
-        var name = cleanTitle(createField.text)
-        if (name === "") {
-            createError = qsTr("Use letters, digits, emojis or spaces, fewer than 70 characters")
-            return
-        }
+    // addMembers: go on to the account search when the list has been created
+    function submitCreate(addMembers) {
+        if (creating) return
+        Qt.inputMethod.commit()
+        var name = createField.text.trim()
+        if (name === "") return
         createError = ""
         createBar.visible = false
         creating = true
+        createPage = pageStack.currentPage
+        addMembersNext = addMembers
         createTimeout.restart()
         listWorker.sendMessage({
                                    "conf": Logic.conf,
@@ -331,22 +408,40 @@ SilicaListView {
                                })
     }
 
+    // Search for accounts to add to a list that was just created
+    function openAddMembers(listId, listTitle) {
+        var page = pageStack.push(Qt.resolvedUrl("../AddMembersPage.qml"), { "listTitle": listTitle })
+        page.accountsChosen.connect(function(accountIds) {
+            if (!accountIds || accountIds.length === 0) return
+            listWorker.sendMessage({
+                                       "conf": Logic.conf,
+                                       "method": "POST",
+                                       "mode": "addListMembers",
+                                       "count": accountIds.length,
+                                       "params": { "account_ids": accountIds },
+                                       "action": "lists/" + listId + "/accounts"
+                                   })
+        })
+    }
+
     // The worker sends no answer when no account is logged in
     Timer {
         id: loadTimeout
         interval: 30 * 1000
-        onTriggered: listsList.loading = false
+        onTriggered: {
+            listsList.loading = false
+            listsList.reloadIfPending()
+        }
     }
 
-    // The worker only answers when the request succeeded (API.post reports
-    // success only): assume it failed when nothing arrives in time
+    // Nothing heard from the server in time. The list may still have been
+    // created, so ask the user to check before trying again
     Timer {
         id: createTimeout
-        interval: 15 * 1000
+        interval: 30 * 1000
         onTriggered: {
             creating = false
-            createBar.visible = true
-            createError = qsTr("Could not create the list. Check the connection and try again.")
+            showCreateError(qsTr("No answer from the server. Check your lists before trying again."))
         }
     }
 

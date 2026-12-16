@@ -138,15 +138,15 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nie udało się załadować list</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Brak list</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Listy, które tworzysz na Mastodonie, są wyświetlane tutaj</translation>
     </message>
 </context>
 <context>
@@ -234,11 +234,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation>Emoji</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation>Dotknij aby wstawić</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -429,12 +429,16 @@
         <translation>Nazwa listy</translation>
     </message>
     <message>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>Używaj liter, cyfr, emoji lub spacji, mniej niż 70 znaków</translation>
-    </message>
-    <message>
         <source>Could not create the list. Check the connection and try again.</source>
         <translation>Nie udało się utworzyć listy. Sprawdź połączenie i spróbuj ponownie.</translation>
+    </message>
+    <message>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

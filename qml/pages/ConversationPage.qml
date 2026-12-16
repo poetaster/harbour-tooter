@@ -924,6 +924,7 @@ Page {
 
     EmojiSelect {
         id: emojiDialog
+        textField: toot
     }
 
     InfoBanner {

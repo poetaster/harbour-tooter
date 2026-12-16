@@ -137,15 +137,15 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">S&apos;è possible pas de càrregar las listas</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cap de lista</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Las listas que fas sus Mastodon se mòstran aquí</translation>
     </message>
 </context>
 <context>
@@ -233,11 +233,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation>Emojis</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation>Tustejar per inserir</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -394,7 +394,7 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation>S'è possible pas de càrregar las listas</translation>
+        <translation>S&apos;è possible pas de càrregar las listas</translation>
     </message>
     <message>
         <source>No lists</source>
@@ -425,12 +425,16 @@
         <translation>Títol de la lista</translation>
     </message>
     <message>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>Utilizatz letras, chifras, emojis o espacis, mens de 70 caractèrs</translation>
+        <source>Could not create the list. Check the connection and try again.</source>
+        <translation>S&apos;è possible pas de crear la lista. Verificatz la connexion e tornatz ensajar.</translation>
     </message>
     <message>
-        <source>Could not create the list. Check the connection and try again.</source>
-        <translation>S'è possible pas de crear la lista. Verificatz la connexion e tornatz ensajar.</translation>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

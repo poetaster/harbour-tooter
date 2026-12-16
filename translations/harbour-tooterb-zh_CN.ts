@@ -136,15 +136,15 @@
     </message>
     <message>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">无法加载列表</translation>
     </message>
     <message>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">暂无列表</translation>
     </message>
     <message>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">您在 Mastodon 上创建的列表将显示在此处</translation>
     </message>
 </context>
 <context>
@@ -232,11 +232,11 @@
     <name>EmojiSelect</name>
     <message>
         <source>Emojis</source>
-        <translation>表情</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to insert</source>
-        <translation>点击以插入</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -421,12 +421,16 @@
         <translation>列表名称</translation>
     </message>
     <message>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>请使用字母、数字、表情符号或空格，少于 70 个字符</translation>
-    </message>
-    <message>
         <source>Could not create the list. Check the connection and try again.</source>
         <translation>无法创建列表。请检查连接并再次尝试。</translation>
+    </message>
+    <message>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

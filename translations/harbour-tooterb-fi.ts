@@ -171,17 +171,17 @@
     <message>
         <location filename="../qml/pages/AddToListsPage.qml" line="114"/>
         <source>Could not load lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Listojen lataus epäonnistui</translation>
     </message>
     <message>
         <location filename="../qml/pages/AddToListsPage.qml" line="114"/>
         <source>No lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei listoja</translation>
     </message>
     <message>
         <location filename="../qml/pages/AddToListsPage.qml" line="115"/>
         <source>Lists you make on Mastodon are shown here</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mastodossa luomasi listat näkyvät täällä</translation>
     </message>
 </context>
 <context>
@@ -216,7 +216,7 @@
     </message>
     <message>
         <location filename="../qml/pages/ConversationPage.qml" line="460"/>
-        <location filename="../qml/pages/ConversationPage.qml" line="949"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="950"/>
         <source>Edit Alt Text</source>
         <translation>Muokkaa kuvatekstiä</translation>
     </message>
@@ -261,17 +261,17 @@
         <translation>Viesti lähetetty!</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="950"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="951"/>
         <source>Save</source>
         <translation>Tallenna</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="956"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="957"/>
         <source>Describe this media for visually impaired users</source>
         <translation>Kuvaile tämä media näkövammaisille käyttäjille</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ConversationPage.qml" line="965"/>
+        <location filename="../qml/pages/ConversationPage.qml" line="966"/>
         <source>Alt text helps make content accessible to people who are blind or have low vision.</source>
         <translation>Vaihtoehtoinen teksti auttaa tekemään sisällöstä saavutettavan sokeille tai heikosti näkeville henkilöille.</translation>
     </message>
@@ -287,14 +287,14 @@
 <context>
     <name>EmojiSelect</name>
     <message>
-        <location filename="../qml/pages/components/EmojiSelect.qml" line="26"/>
+        <location filename="../qml/pages/components/EmojiSelect.qml" line="30"/>
         <source>Emojis</source>
-        <translation>Emojit</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/EmojiSelect.qml" line="27"/>
+        <location filename="../qml/pages/components/EmojiSelect.qml" line="31"/>
         <source>Tap to insert</source>
-        <translation>Näppäytä lisätäksesi</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -468,17 +468,17 @@
         <translation>Listat</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="30"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="38"/>
         <source>Reload</source>
         <translation type="unfinished">Lataa uudelleen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="34"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="42"/>
         <source>Create list</source>
         <translation>Luo lista</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/components/ListsList.qml" line="98"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="106"/>
         <source>%n user(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -486,47 +486,52 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="108"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="116"/>
         <source>Edit list</source>
         <translation>Muokkaa listaa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="118"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="126"/>
         <source>Delete list</source>
         <translation>Poista lista</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="121"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="129"/>
         <source>Deleting list</source>
         <translation>Poistetaan lista</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="141"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="149"/>
         <source>Could not load lists</source>
         <translation>Listojen lataus epäonnistui</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="141"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="149"/>
         <source>No lists</source>
         <translation>Ei listoja</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="142"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="150"/>
         <source>Lists you make on Mastodon are shown here</source>
         <translation>Mastodossa luomasi listat näkyvät täällä</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="182"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="225"/>
         <source>List title</source>
         <translation>Listan otsikko</translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="319"/>
-        <source>Use letters, digits, emojis or spaces, fewer than 70 characters</source>
-        <translation>Käytä kirjaimia, numeroita, emojia tai välilyöntejä, vähemmän kuin 70 merkkiä</translation>
+        <location filename="../qml/pages/components/ListsList.qml" line="275"/>
+        <source>The server did not create the list (error %1)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/components/ListsList.qml" line="349"/>
+        <location filename="../qml/pages/components/ListsList.qml" line="444"/>
+        <source>No answer from the server. Check your lists before trying again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/components/ListsList.qml" line="276"/>
         <source>Could not create the list. Check the connection and try again.</source>
         <translation>Listaa ei voitu luoda. Tarkista yhteys ja yritä uudelleen.</translation>
     </message>

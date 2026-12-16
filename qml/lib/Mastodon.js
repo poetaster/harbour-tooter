@@ -138,14 +138,17 @@ var mastodonAPI = function(config) {
 
         post: function (endpoint) {
             // for POST API calls
-            var postData, callback;
+            // an optional last argument is called with the status when the request fails
+            var postData, callback, errorCallback;
             // check with which arguments we're supplied
             if (typeof arguments[1] === "function") {
                 postData = {};
                 callback = arguments[1];
+                errorCallback = arguments[2];
             } else {
                 postData = arguments[1];
                 callback = arguments[2];
+                errorCallback = arguments[3];
             }
 
             var http = new XMLHttpRequest()
@@ -166,6 +169,7 @@ var mastodonAPI = function(config) {
                         callback(JSON.parse(http.response),http.status)
                     } else {
                         if (debug) console.log("error: " + http.status)
+                        if (errorCallback) errorCallback(http.status)
                     }
                 }
             }

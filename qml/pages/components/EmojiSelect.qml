@@ -4,6 +4,10 @@ import Sailfish.Silica 1.0
 
 Dialog {
     id: emojiDialog
+
+    // The text field the emoji is put into, at the cursor
+    property Item textField
+
     allowedOrientations: Orientation.All
     canAccept: false //selector.currentIndex >= 0
     onAcceptPendingChanged: {
@@ -255,11 +259,11 @@ Dialog {
                 }
 
                 onClicked: {
-                    var cursorPosition = toot.cursorPosition
-                    toot.text = toot.text.substring(
-                                0, cursorPosition) + model.glyph + toot.text.substring(
+                    var cursorPosition = textField.cursorPosition
+                    textField.text = textField.text.substring(
+                                0, cursorPosition) + model.glyph + textField.text.substring(
                                 cursorPosition)
-                    toot.cursorPosition = cursorPosition + model.glyph.length
+                    textField.cursorPosition = cursorPosition + model.glyph.length
                     emojiDialog.canAccept = true
                     emojiDialog.accept()
                 }

@@ -1,4 +1,5 @@
 import QtQuick 2.2
+import QtQml.Models 2.1
 import Sailfish.Silica 1.0
 import Nemo.DBus 2.0
 
@@ -131,7 +132,7 @@ Page {
         Behavior on opacity { FadeAnimator {} }
     }
 
-    VisualItemModel {
+    ObjectModel {
         id: visualModel
 
         MyList {

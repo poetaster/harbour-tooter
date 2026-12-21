@@ -11,7 +11,11 @@
 #define NOTIFICATIONS_H
 
 #include <QObject>
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <nemonotifications-qt6/notification.h>
+#else
 #include <nemonotifications-qt5/notification.h>
+#endif
 
 class Notifications : public QObject
 {

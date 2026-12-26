@@ -65,7 +65,7 @@ Page {
                 EnterKey.onClicked: {
                     Logic.api = Logic.mastodonAPI({ instance: instance.text, api_user_token: "" });
                     Logic.api.registerApplication("Tooter",
-                                                  "http://127.0.0.1:7538",
+                                                  "http://127.0.0.1:7538/",
                                                   ["read", "write", "follow"], //scopes
                                                   "https://github.com/poetaster/harbour-tooter#readme", //website on the login screen
                                                   function(data) {

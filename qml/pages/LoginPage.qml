@@ -45,12 +45,19 @@ Page {
 
                 onReceivedAccessToken: {
                     console.log("Got access token: " + token.access_token)
-                    Logic.conf["api_user_token"] = token.access_token
-                                Logic.conf["login"] = true;
-                                Logic.api.setConfig("api_user_token", Logic.conf["api_user_token"])
-                                pageStack.replace(Qt.resolvedUrl("MainPage.qml"), {})
-                            }
+                    Logic.conf.accounts.push({
+                        api_user_token: token.access_token,
+                        instance: instance.text,
+                        type: 0,
+                        login: true
+                    })
+                    Logic.conf.activeAccount = Logic.conf.accounts.length - 1
+                    Logic.api.setConfig("api_user_token", token.access_token)
+                    pageStack.clear()
+                    Logic.clearModels()
+                    pageStack.push(Qt.resolvedUrl("MainPage.qml"))
                 }
+            }
 
             TextField {
                 id: instance
@@ -65,19 +72,13 @@ Page {
                 EnterKey.onClicked: {
                     Logic.api = Logic.mastodonAPI({ instance: instance.text, api_user_token: "" });
                     Logic.api.registerApplication("Tooter",
-                                                  "http://127.0.0.1:7538",
+                                                  "http://127.0.0.1:7538/",
                                                   ["read", "write", "follow"], //scopes
                                                   "https://github.com/poetaster/harbour-tooter#readme", //website on the login screen
                                                   function(data) {
 
                                                       if (debug) console.log(data)
                                                       var conf = JSON.parse(data)
-                                                      conf.instance = instance.text;
-                                                      conf.login = false;
-
-                                                      Logic.conf = conf;
-                                                      if(debug) console.log(JSON.stringify(conf))
-                                                      if(debug) console.log(JSON.stringify(Logic.conf))
                                                       // we got our application
 
                                                       mastodonOAuth.clientId = conf["client_id"]
